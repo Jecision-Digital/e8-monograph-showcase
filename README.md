@@ -14,7 +14,7 @@ The Page 2 colophon records the main repository commit 34e762967b86c5e5de8f6da20
 
 ## Visual showcase
 
-Open [index.html](index.html) for the static gallery. It contains 17 dark-theme plates, 2 hero banners, and the A-8 monopole scattering animation. A GitHub Pages deployment will be arranged for the public launch.
+The root page [index.html](index.html) is the project landing page: it introduces the verification record, selected demos, the full visual gallery, the monographs, and the quickstart. The gallery contains 17 dark-theme plates, 2 hero banners, and the A-8 monopole scattering animation. A GitHub Pages deployment will be arranged for the public launch.
 
 The images are selected renders of reproducible e8-simulator outputs; the main repository remains the source of record for the underlying calculations and stored results.
 
