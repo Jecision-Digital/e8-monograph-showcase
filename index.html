@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>e8-simulator · Monographs &amp; Visual Showcase</title>
+<style>
+  :root { color-scheme: dark; --bg:#070B14; --panel:#0f172acc; --ink:#e6edf7; --muted:#93a4bd; --line:#22314a; --accent:#6ee7f2; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: radial-gradient(1200px 700px at 50% -10%, #14233c 0%, var(--bg) 62%); color:var(--ink); font: 16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif; }
+  main { max-width: 1320px; margin: 0 auto; padding: 36px 22px 70px; }
+  h1 { font-size: clamp(30px, 4vw, 52px); line-height:1.05; margin: 12px 0 10px; letter-spacing:-0.03em; }
+  h2 { margin: 46px 0 16px; font-size: 24px; letter-spacing:-0.01em; }
+  p { color:var(--muted); max-width: 900px; }
+  a { color: var(--accent); }
+  .hero { display:grid; grid-template-columns: 1.5fr 0.8fr; gap:14px; align-items:stretch; margin:26px 0 10px; }
+  .hero a { display:block; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#0a101b; }
+  .hero img { display:block; width:100%; height:100%; object-fit:cover; }
+  .kicker { text-transform:uppercase; letter-spacing:.16em; color:var(--accent); font-size:12px; font-weight:700; }
+  .grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:16px; }
+  .card { margin:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--panel); box-shadow: 0 12px 34px #0008; }
+  .card img { display:block; width:100%; aspect-ratio: 4/3; object-fit:cover; background:#050912; }
+  figcaption { padding: 11px 13px 13px; color:#c8d5e8; font-size:14px; min-height: 3.2em; }
+  .wide { display:grid; grid-template-columns: 1.5fr 1fr; gap:16px; }
+  .wide .card img { aspect-ratio: auto; width:100%; height:auto; }
+  footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+  @media (max-width: 820px) { .grid, .wide { grid-template-columns: 1fr; } .hero { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">e8-simulator · sim-v0.9.3</div>
+  <h1>Monographs &amp; Visual Showcase</h1>
+  <p>Selected visualizations of reproducible simulator outputs. The code, stored results, and documentation live in the <a href="https://github.com/Jecision-Digital/e8-simulator">main repository</a>; this page is the companion visual gallery.</p>
+  <p><strong>Monographs:</strong> <a href="monographs/e8_monograph_en.pdf">English (57 pages)</a> · <a href="monographs/e8_monograph_zh.pdf">中文（56 頁）</a> · <a href="monographs/SHA256SUMS">SHA256SUMS</a></p>
+  <div class="hero">
+    <a href="assets/hero_showcase_banner.png" target="_blank" rel="noopener"><img src="assets/hero_showcase_banner.png" alt="e8-simulator visual overview"></a>
+    <a href="assets/hero_showcase_banner_light.png" target="_blank" rel="noopener"><img src="assets/hero_showcase_banner_light.png" alt="e8-simulator light-theme visual overview"></a>
+  </div>
+  <p>Selected dark-theme renders; light-theme and alternative assets are maintained with the development source.</p>
+
+  <h2>3D visualizations</h2>
+  <div class="grid">
+      <figure class="card">
+        <a href="assets/fig3d_01_d6_quasicrystal_lattice.png" target="_blank" rel="noopener"><img src="assets/fig3d_01_d6_quasicrystal_lattice.png" alt="D6 → H3 quasicrystal lattice" loading="lazy"></a>
+        <figcaption>D6 → H3 quasicrystal lattice</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig3d_02_d6_3d_orbital.png" target="_blank" rel="noopener"><img src="assets/fig3d_02_d6_3d_orbital.png" alt="3d orbital on the D6 quasicrystal" loading="lazy"></a>
+        <figcaption>3d orbital on the D6 quasicrystal</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig3d_03_tidal_strain_orbital.png" target="_blank" rel="noopener"><img src="assets/fig3d_03_tidal_strain_orbital.png" alt="Tidal strain and the 3d orbital" loading="lazy"></a>
+        <figcaption>Tidal strain and the 3d orbital</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig3d_04_self_gravity_boson_star.png" target="_blank" rel="noopener"><img src="assets/fig3d_04_self_gravity_boson_star.png" alt="Self-gravity boson star and curved spacetime" loading="lazy"></a>
+        <figcaption>Self-gravity boson star and curved spacetime</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig3d_05_higgs_collapse_rescue.png" target="_blank" rel="noopener"><img src="assets/fig3d_05_higgs_collapse_rescue.png" alt="Higgs rescue of a relativistic star" loading="lazy"></a>
+        <figcaption>Higgs rescue of a relativistic star</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig3d_06_higgs_curved_ricci_core.png" target="_blank" rel="noopener"><img src="assets/fig3d_06_higgs_curved_ricci_core.png" alt="Curved-space Ricci core" loading="lazy"></a>
+        <figcaption>Curved-space Ricci core</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig3d_07_dirac_monopole_2i.png" target="_blank" rel="noopener"><img src="assets/fig3d_07_dirac_monopole_2i.png" alt="Dirac monopole in the 2I quasicrystal" loading="lazy"></a>
+        <figcaption>Dirac monopole in the 2I quasicrystal</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig3d_08_su2_hedgehog_monopole.png" target="_blank" rel="noopener"><img src="assets/fig3d_08_su2_hedgehog_monopole.png" alt="SU(2) hedgehog monopole" loading="lazy"></a>
+        <figcaption>SU(2) hedgehog monopole</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig3d_09_bmv_gravity_entanglement.png" target="_blank" rel="noopener"><img src="assets/fig3d_09_bmv_gravity_entanglement.png" alt="BMV gravity-induced entanglement" loading="lazy"></a>
+        <figcaption>BMV gravity-induced entanglement</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig3d_10_spin2_gw_wavepacket.png" target="_blank" rel="noopener"><img src="assets/fig3d_10_spin2_gw_wavepacket.png" alt="Spin-2 gravitational-wave wavepacket" loading="lazy"></a>
+        <figcaption>Spin-2 gravitational-wave wavepacket</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig3d_11_3d_lightcone_chebyshev.png" target="_blank" rel="noopener"><img src="assets/fig3d_11_3d_lightcone_chebyshev.png" alt="3D light-cone Chebyshev evolution" loading="lazy"></a>
+        <figcaption>3D light-cone Chebyshev evolution</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig3d_12_electroweak_bubble_d6.png" target="_blank" rel="noopener"><img src="assets/fig3d_12_electroweak_bubble_d6.png" alt="Electroweak bubble on D6" loading="lazy"></a>
+        <figcaption>Electroweak bubble on D6</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig3d_13_monopole_scatter_strip.png" target="_blank" rel="noopener"><img src="assets/fig3d_13_monopole_scatter_strip.png" alt="Monopole scattering strip" loading="lazy"></a>
+        <figcaption>Monopole scattering strip</figcaption>
+      </figure>
+  </div>
+
+  <h2>2D physics figures</h2>
+  <div class="grid">
+      <figure class="card">
+        <a href="assets/fig2d_01_d6_vs_z3_isotropy_and_zeeman.png" target="_blank" rel="noopener"><img src="assets/fig2d_01_d6_vs_z3_isotropy_and_zeeman.png" alt="D6 vs Z3 isotropy and Zeeman splitting" loading="lazy"></a>
+        <figcaption>D6 vs Z3 isotropy and Zeeman splitting</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig2d_02_spectral_dimension_flow.png" target="_blank" rel="noopener"><img src="assets/fig2d_02_spectral_dimension_flow.png" alt="Spectral-dimension flow" loading="lazy"></a>
+        <figcaption>Spectral-dimension flow</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig2d_03_lhc_route_a_vs_route_b.png" target="_blank" rel="noopener"><img src="assets/fig2d_03_lhc_route_a_vs_route_b.png" alt="LHC: Route A vs Route B" loading="lazy"></a>
+        <figcaption>LHC: Route A vs Route B</figcaption>
+      </figure>
+      <figure class="card">
+        <a href="assets/fig2d_04_4d_lorentzian_thimble_and_flt.png" target="_blank" rel="noopener"><img src="assets/fig2d_04_4d_lorentzian_thimble_and_flt.png" alt="4D Lorentzian thimble and FLT audit" loading="lazy"></a>
+        <figcaption>4D Lorentzian thimble and FLT audit</figcaption>
+      </figure>
+  </div>
+
+  <h2>Animation</h2>
+  <div class="wide">
+    <figure class="card">
+      <a href="assets/m1_scatter_animation.gif" target="_blank" rel="noopener"><img src="assets/m1_scatter_animation.gif" alt="A-8 Dirac monopole wavepacket scattering animation" loading="lazy"></a>
+      <figcaption>A-8 Dirac monopole wavepacket scattering <span style="color:#93a4bd">(animated GIF)</span></figcaption>
+    </figure>
+  </div>
+
+  <footer>
+    Visual assets are from the e8-simulator visual showcase work. See the <a href="https://github.com/Jecision-Digital/e8-simulator">main repository</a> for results, architecture, and the Git Page books; document/image licensing is described in <a href="LICENSE-DOCS">LICENSE-DOCS</a>.
+  </footer>
+</main>
+</body>
+</html>

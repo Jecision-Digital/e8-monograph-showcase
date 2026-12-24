@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use the e8-simulator monographs or visual showcase, please cite this companion repository and the Zenodo Book DOI once published."
+type: book
+title: "From E8 to the Three Rulers: e8-simulator monographs and visual showcase"
+version: "0.9.3"
+authors:
+  - family-names: Chen
+    given-names: Yen-Fu
+    affiliation: "Jecision Digital Co., Ltd."
+license: "CC-BY-NC-SA-4.0"
+repository-code: "https://github.com/Jecision-Digital/e8-monograph-showcase"
+abstract: "Reader-facing English and Chinese monographs and a curated visual showcase for the e8-simulator computational laboratory on icosahedral quasicrystals."
+keywords:
+  - computational physics
+  - quasicrystals
+  - discrete exterior calculus
+  - Regge calculus
+  - quantum gravity
+  - Lean 4
+  - Rust

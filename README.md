@@ -1,0 +1,34 @@
+# e8-simulator — monographs & visual showcase
+
+This is the companion repository to [Jecision-Digital/e8-simulator](https://github.com/Jecision-Digital/e8-simulator). The simulator code, tests, Lean formalization, and stored numerical results live in the main repository. This companion repository holds the reader-facing monographs and the visual gallery.
+
+## Monographs
+
+The final sim-v0.9.3 editions are available in PDF form:
+
+- [English monograph — From E8 to the Three Rulers (57 pages)](monographs/e8_monograph_en.pdf)
+- [中文專著 — 從 E8 到三把尺（56 頁）](monographs/e8_monograph_zh.pdf)
+- [SHA256SUMS](monographs/SHA256SUMS)
+
+The Page 2 colophon records the main repository commit 34e762967b86c5e5de8f6da20cc27d6a1be09ce1 and verified tree 1dd585cdb17a19dbace3c33e5d74dc2c6647a09a. A separate Zenodo Book DOI for these monographs is planned at public launch; the software has its own citation through the main repository.
+
+## Visual showcase
+
+Open [index.html](index.html) for the static gallery. It contains 17 dark-theme plates, 2 hero banners, and the A-8 monopole scattering animation. A GitHub Pages deployment will be arranged for the public launch.
+
+The images are selected renders of reproducible e8-simulator outputs; the main repository remains the source of record for the underlying calculations and stored results.
+
+## Licenses and legal notices
+
+- Monographs, PDFs, images, visual assets, showcase page markup/styles, and documentation in this repository are licensed under **CC BY-NC-SA 4.0**. See [LICENSE-DOCS](LICENSE-DOCS).
+- Names, logos, and trademarks are not licensed and must not imply endorsement. See [NOTICE](NOTICE).
+- AI tools are not legal authors or copyright holders. See [AI_COLLABORATION.md](AI_COLLABORATION.md).
+- The e8-simulator source code is separately licensed under MIT OR Apache-2.0 in the main repository.
+
+## Contributing
+
+Corrections to the monographs, captions, and visual gallery are welcome through the companion repository's issue tracker. See [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md). Code and numerical-audit contributions belong in the main repository.
+
+## Citation
+
+See [CITATION.cff](CITATION.cff). The Zenodo Book DOI will be added to the citation metadata when the manual archive is published.
