@@ -38,3 +38,11 @@ Corrections to the monographs, captions, and visual gallery are welcome through 
 ## Citation
 
 See [CITATION.cff](CITATION.cff). The Zenodo Book DOI will be added to the citation metadata when the manual archive is published.
+
+## Maintainer, support, and commercial inquiries
+
+Maintained by [Jecision Digital Co., Ltd. (銡策數位有限公司)](https://jecision.com).
+
+- **Community support:** best-effort for reproducible corrections and pull requests; there is no SLA.
+- **Commercial licensing and collaboration:** for commercial licensing of the monographs or visual assets beyond CC BY-NC-SA 4.0, custom Rust/Lean scientific computing, or research collaboration, visit [jecision.com](https://jecision.com) or contact [dev@jecision.com](mailto:dev@jecision.com).
+- **Scope:** the monographs, visual assets, and site are provided "AS IS", without warranties of any kind; this is a research and documentation project, not engineering certification or a commercial warranty. See the license files for the full terms.
