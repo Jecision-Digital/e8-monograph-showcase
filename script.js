@@ -5,9 +5,9 @@
     {
       src: "assets/m1_scatter_animation.gif",
       kind: "Animation",
-      title: "A-8 Dirac monopole scattering",
-      caption: "A Dirac monopole wavepacket scattered through the canonical A-8 run.",
-      alt: "A-8 Dirac monopole wavepacket scattering animation"
+      title: "A-8: wavepacket scattering off a Dirac monopole",
+      caption: "A 3D complex wavepacket scattering off an n_D = 5 Dirac monopole in the canonical A-8 run.",
+      alt: "Animation of a 3D complex wavepacket scattering off a Dirac monopole"
     },
     {
       src: "assets/fig3d_07_dirac_monopole_2i.png",
@@ -20,8 +20,8 @@
       src: "assets/fig3d_10_spin2_gw_wavepacket.png",
       kind: "3D",
       title: "Spin-2 wavepacket",
-      caption: "Gravitational-wave content in the curved-space evolution.",
-      alt: "Spin-2 gravitational-wave wavepacket"
+      caption: "Linearized 5V spin-2 tensor wavepacket (h+ / h×) on the D6 quasicrystal, showing 45° helicity rotation.",
+      alt: "Linearized spin-2 tensor wavepacket on the D6 quasicrystal"
     },
     {
       src: "assets/fig3d_04_self_gravity_boson_star.png",
@@ -34,7 +34,7 @@
       src: "assets/fig2d_02_spectral_dimension_flow.png",
       kind: "2D",
       title: "Spectral-dimension flow",
-      caption: "Spectral dimension across the flow, from the stored canonical tables.",
+      caption: "Spectral dimension flowing from 4 → 6.32 → 0 across energy scales, from stored canonical tables.",
       alt: "Spectral-dimension flow"
     }
   ];
@@ -128,7 +128,7 @@
     });
 
     if (galleryCount) {
-      galleryCount.textContent = shown + " items";
+      galleryCount.textContent = shown + (shown === 1 ? " item" : " items");
     }
   }
 
@@ -177,9 +177,56 @@
         button.textContent = "Copy failed";
       }
 
-      window.setTimeout(function () {
+      if (button._copyResetTimer) {
+        window.clearTimeout(button._copyResetTimer);
+      }
+      button._copyResetTimer = window.setTimeout(function () {
         button.textContent = originalLabel;
       }, 1600);
     });
   });
+
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImage = document.getElementById("lightbox-image");
+  const lightboxTitle = document.getElementById("lightbox-title");
+  const lightboxRaw = document.getElementById("lightbox-raw");
+  const lightboxClose = lightbox ? lightbox.querySelector(".lightbox-close") : null;
+
+  if (lightbox && lightboxImage && lightboxTitle && lightboxRaw && typeof lightbox.showModal === "function") {
+    const galleryLinks = Array.from(document.querySelectorAll("#gallery-grid .plate > a"));
+
+    galleryLinks.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+          return;
+        }
+
+        const image = link.querySelector("img");
+        const figure = link.closest(".plate");
+        const caption = figure ? figure.querySelector("figcaption") : null;
+        if (!image) {
+          return;
+        }
+
+        event.preventDefault();
+        lightboxImage.src = image.currentSrc || image.src;
+        lightboxImage.alt = image.alt || "";
+        lightboxTitle.textContent = caption ? caption.textContent.trim() : (image.alt || "Image");
+        lightboxRaw.href = link.href;
+        lightbox.showModal();
+      });
+    });
+
+    if (lightboxClose) {
+      lightboxClose.addEventListener("click", function () {
+        lightbox.close();
+      });
+    }
+
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
+  }
 })();

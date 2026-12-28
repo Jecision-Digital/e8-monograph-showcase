@@ -479,7 +479,8 @@ button:focus-visible {
 .demo-stage img {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
   background: #04070d;
 }
 
@@ -1102,6 +1103,92 @@ button:focus-visible {
   line-height: 1.55;
 }
 
+/* Lightbox */
+
+dialog.lightbox {
+  width: min(1180px, 94vw);
+  max-width: 94vw;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: #050911;
+  color: var(--ink);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+dialog.lightbox::backdrop {
+  background: rgba(2, 6, 12, 0.86);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.lightbox-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-height: 88vh;
+}
+
+.lightbox-image {
+  display: block;
+  width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+  background: #04070d;
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+  background: rgba(5, 9, 17, 0.96);
+}
+
+.lightbox-bar h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.lightbox-raw {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(5, 9, 17, 0.8);
+  color: var(--ink);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  border-color: rgba(117, 230, 242, 0.65);
+  color: var(--accent);
+}
+
 /* Footer */
 
 .site-footer {
@@ -1150,8 +1237,37 @@ button:focus-visible {
 /* Responsive */
 
 @media (max-width: 1080px) {
+  html {
+    scroll-padding-top: 104px;
+  }
+
+  .header-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 10px 0;
+    row-gap: 6px;
+  }
+
   .site-nav {
+    display: flex;
+    order: 3;
+    flex: 1 0 100%;
+    gap: 2px;
+    padding: 5px 0 7px;
+    overflow-x: auto;
+    border-top: 1px solid var(--line);
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
     display: none;
+  }
+
+  .site-nav a {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    font-size: 0.78rem;
   }
 }
 
@@ -1217,7 +1333,7 @@ button:focus-visible {
   }
 
   .header-inner {
-    height: 60px;
+    height: auto;
   }
 
   .brand-text {
@@ -1250,6 +1366,16 @@ button:focus-visible {
   .demo-caption {
     flex-direction: column;
     gap: 10px;
+  }
+
+  .lightbox-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .lightbox-bar h2 {
+    font-size: 0.84rem;
   }
 
   .proof-strip,

@@ -10,6 +10,13 @@
   <meta property="og:description" content="Zero-dependency Rust and Lean 4 for reproducible physics on icosahedral quasicrystals.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://jecision-digital.github.io/e8-monograph-showcase/assets/hero_showcase_banner.png">
+  <meta property="og:image:alt" content="Four-panel visual overview of e8-simulator results.">
+  <meta property="og:url" content="https://jecision-digital.github.io/e8-monograph-showcase/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="e8-simulator — A computational laboratory you can check">
+  <meta name="twitter:description" content="Zero-dependency Rust and Lean 4 for reproducible physics on icosahedral quasicrystals.">
+  <meta name="twitter:image" content="https://jecision-digital.github.io/e8-monograph-showcase/assets/hero_showcase_banner.png">
+  <meta name="twitter:image:alt" content="Four-panel visual overview of e8-simulator results.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
@@ -56,7 +63,7 @@
     </div>
 
     <figure class="hero-figure">
-      <img src="assets/hero_showcase_banner.png" width="2400" height="1350" alt="Four-panel overview of e8-simulator results: an SU(2) hedgehog monopole, a constrained 3D electroweak bubble, spectral-dimension flow, and a 4D Lorentzian Lefschetz thimble.">
+      <img src="assets/hero_showcase_banner.png" width="2400" height="1350" fetchpriority="high" alt="Four-panel overview of e8-simulator results: an SU(2) hedgehog monopole, a constrained 3D electroweak bubble, spectral-dimension flow, and a 4D Lorentzian Lefschetz thimble.">
       <figcaption>
         <span>Stored outputs from the sim-v0.9.3 suite. The same verified tree reaches macOS and Linux.</span>
         <a href="assets/hero_showcase_banner_light.png" target="_blank" rel="noopener">Light-theme overview <span aria-hidden="true">↗</span></a>
@@ -78,7 +85,7 @@
       </div>
       <div class="proof">
         <dt>0</dt>
-        <dd>sorry / admit / axiom</dd>
+        <dd>sorry / admit / custom axioms</dd>
       </div>
     </dl>
   </section>
@@ -87,19 +94,19 @@
     <div class="section-heading">
       <p class="eyebrow">Selected demos</p>
       <h2 id="demos-title">See what the laboratory computes.</h2>
-      <p class="lede">A short selection of stored outputs. The A-8 monopole animation and selected 3D and 2D plates are shown here; the complete gallery is below.</p>
+      <p class="lede">A short selection of stored outputs. The A-8 wavepacket-scattering animation and selected 3D and 2D plates are shown here; the complete gallery is below.</p>
     </div>
 
     <div class="demo-layout">
       <figure class="demo-stage" id="demo-stage" role="tabpanel" aria-label="Demo viewer" aria-live="polite">
         <a id="demo-link" href="assets/m1_scatter_animation.gif" target="_blank" rel="noopener">
-          <img id="demo-image" src="assets/m1_scatter_animation.gif" alt="A-8 Dirac monopole wavepacket scattering animation">
+          <img id="demo-image" src="assets/m1_scatter_animation.gif" loading="lazy" alt="Animation of a 3D complex wavepacket scattering off a Dirac monopole" decoding="async">
         </a>
         <figcaption class="demo-caption">
           <div>
             <p class="demo-kind" id="demo-kind">Animation</p>
-            <h3 id="demo-title">A-8 Dirac monopole scattering</h3>
-            <p class="demo-caption-text" id="demo-caption-text">Wavepacket scattering from the stored canonical run.</p>
+            <h3 id="demo-title">A-8: wavepacket scattering off a Dirac monopole</h3>
+            <p class="demo-caption-text" id="demo-caption-text">A 3D complex wavepacket scattering off an n_D = 5 Dirac monopole in the canonical A-8 run.</p>
           </div>
           <a class="text-link" id="demo-open" href="assets/m1_scatter_animation.gif" target="_blank" rel="noopener">Open full size <span aria-hidden="true">↗</span></a>
         </figcaption>
@@ -108,7 +115,7 @@
       <div class="demo-tabs" role="tablist" aria-label="Choose a demo">
         <button aria-controls="demo-stage" class="demo-tab is-active" type="button" role="tab" aria-selected="true" data-demo="0">
           <span class="kind">Animation</span>
-          <span class="name">A-8 monopole scattering</span>
+          <span class="name">A-8: wavepacket off a Dirac monopole</span>
         </button>
         <button aria-controls="demo-stage" class="demo-tab" type="button" role="tab" aria-selected="false" data-demo="1">
           <span class="kind">3D</span>
@@ -174,7 +181,7 @@
           <div id="platform-macos" data-platform-panel="macos" hidden>
             <ul class="check-list">
               <li>6 / 6 verification gates pass</li>
-              <li>Lean: 11 modules, 45 anchors — 0 sorry / admit / axiom</li>
+              <li>Lean: 11 modules, 100 declarations, 45 anchors — 0 sorry, 0 native_decide, 0 custom axioms</li>
               <li>Apple Accelerate differential, numerical-audit, and CLI suites pass</li>
               <li>PureRust reference path and optional Accelerate backend</li>
             </ul>
@@ -182,7 +189,7 @@
           <div id="platform-linux" data-platform-panel="linux">
             <ul class="check-list">
               <li>6 / 6 verification gates pass</li>
-              <li>Lean: 11 modules, 45 anchors — 0 sorry / admit / axiom</li>
+              <li>Lean: 11 modules, 100 declarations, 45 anchors — 0 sorry, 0 native_decide, 0 custom axioms</li>
               <li>30 / 30 canonical examples pass</li>
               <li>25 audit locks · 5 differential tests · 7 CLI tools</li>
               <li>PureRust reference path and optional OpenBLAS backend</li>
@@ -202,7 +209,7 @@
     <div class="section-heading">
       <p class="eyebrow">The construction</p>
       <h2 id="method-title">One lattice, four rungs, kept separate.</h2>
-      <p class="lede">The D₆ → H₃ lattice and the four-rung quantum ladder are treated as distinct regimes. Semiclassical and symmetry-reduced results state their scope explicitly.</p>
+      <p class="lede">The D₆ → H₃ lattice and the four-rung quantum ladder are treated as distinct regimes; semiclassical and symmetry-reduced results state their scope explicitly. This is not a Theory of Everything: seven documented No-Go results are preserved as regression tests.</p>
     </div>
 
     <div class="method-layout">
@@ -210,36 +217,36 @@
         <article class="rung">
           <span class="rung-num">Q1</span>
           <div>
-            <h3>Single-particle probability</h3>
-            <p>Icosahedral orbitals, Dirac and SU(2) monopoles, and the discrete exterior calculus of the D₆ → H₃ lattice.</p>
+            <h3>Single-particle wavefunctions</h3>
+            <p>Icosahedral orbitals, Zeeman splitting, Dirac monopoles, 3D light-cone evolution, and Wilson–Callias zero modes.</p>
           </div>
         </article>
         <article class="rung">
           <span class="rung-num">Q2</span>
           <div>
-            <h3>Semiclassical fields</h3>
-            <p>Tidal strain, gauge fields, and curved-space effective operators with an explicit symmetry-reduced scope.</p>
+            <h3>Semiclassical condensates and solitons</h3>
+            <p>Self-gravitating boson stars, Higgs collapse rescue, Meissner &amp; SU(2) hedgehog monopoles, spin-2 wavepackets, and 3D bubble walls.</p>
           </div>
         </article>
         <article class="rung">
           <span class="rung-num">Q3</span>
           <div>
-            <h3>Many-body vacuum effects</h3>
-            <p>Lattice Regge calculus, Euclidean HMC, and vacuum response — with negative results preserved as regression tests.</p>
+            <h3>Second-quantized QFT</h3>
+            <p>Gaussian vacuum entanglement &amp; black-hole area law, modular first law, spectral-action heat kernels, 2-loop RGEs, and trace-anomaly spectra.</p>
           </div>
         </article>
         <article class="rung">
           <span class="rung-num">Q4</span>
           <div>
             <h3>Quantum geometry</h3>
-            <p>4D Lorentzian light cones, Lefschetz thimbles, and zero-Wick-rotation routes through the quantum-gravity regime.</p>
+            <p>BMV entanglement (Q4a), 3D Euclidean Regge + R² HMC (Q4c), and symmetry-reduced 4D Lorentzian WDW chords &amp; zero-Wick-rotation Lefschetz thimbles (QG-4A/B).</p>
           </div>
         </article>
       </div>
 
       <figure class="method-figure">
         <a href="assets/fig3d_01_d6_quasicrystal_lattice.png" target="_blank" rel="noopener">
-          <img src="assets/fig3d_01_d6_quasicrystal_lattice.png" alt="D6 to H3 quasicrystal lattice" loading="lazy">
+          <img src="assets/fig3d_01_d6_quasicrystal_lattice.png" alt="D6 to H3 quasicrystal lattice" loading="lazy" decoding="async">
         </a>
         <figcaption>The D₆ → H₃ quasicrystal lattice at the base of the construction.</figcaption>
       </figure>
@@ -280,76 +287,76 @@
 
     <div class="gallery-grid" id="gallery-grid">
       <figure class="plate" data-kind="3d">
-        <a href="assets/fig3d_01_d6_quasicrystal_lattice.png" target="_blank" rel="noopener"><img src="assets/fig3d_01_d6_quasicrystal_lattice.png" alt="D6 → H3 quasicrystal lattice" loading="lazy"></a>
+        <a href="assets/fig3d_01_d6_quasicrystal_lattice.png" target="_blank" rel="noopener"><img src="assets/fig3d_01_d6_quasicrystal_lattice.png" alt="D6 → H3 quasicrystal lattice" loading="lazy" decoding="async"></a>
         <figcaption>D6 → H3 quasicrystal lattice</figcaption>
       </figure>
       <figure class="plate" data-kind="3d">
-        <a href="assets/fig3d_02_d6_3d_orbital.png" target="_blank" rel="noopener"><img src="assets/fig3d_02_d6_3d_orbital.png" alt="3d orbital on the D6 quasicrystal" loading="lazy"></a>
+        <a href="assets/fig3d_02_d6_3d_orbital.png" target="_blank" rel="noopener"><img src="assets/fig3d_02_d6_3d_orbital.png" alt="3d orbital on the D6 quasicrystal" loading="lazy" decoding="async"></a>
         <figcaption>3d orbital on the D6 quasicrystal</figcaption>
       </figure>
       <figure class="plate" data-kind="3d">
-        <a href="assets/fig3d_03_tidal_strain_orbital.png" target="_blank" rel="noopener"><img src="assets/fig3d_03_tidal_strain_orbital.png" alt="Tidal strain and the 3d orbital" loading="lazy"></a>
+        <a href="assets/fig3d_03_tidal_strain_orbital.png" target="_blank" rel="noopener"><img src="assets/fig3d_03_tidal_strain_orbital.png" alt="Tidal strain and the 3d orbital" loading="lazy" decoding="async"></a>
         <figcaption>Tidal strain and the 3d orbital</figcaption>
       </figure>
       <figure class="plate" data-kind="3d">
-        <a href="assets/fig3d_04_self_gravity_boson_star.png" target="_blank" rel="noopener"><img src="assets/fig3d_04_self_gravity_boson_star.png" alt="Self-gravity boson star and curved spacetime" loading="lazy"></a>
+        <a href="assets/fig3d_04_self_gravity_boson_star.png" target="_blank" rel="noopener"><img src="assets/fig3d_04_self_gravity_boson_star.png" alt="Self-gravity boson star and curved spacetime" loading="lazy" decoding="async"></a>
         <figcaption>Self-gravity boson star and curved spacetime</figcaption>
       </figure>
       <figure class="plate" data-kind="3d">
-        <a href="assets/fig3d_05_higgs_collapse_rescue.png" target="_blank" rel="noopener"><img src="assets/fig3d_05_higgs_collapse_rescue.png" alt="Higgs rescue of a relativistic star" loading="lazy"></a>
+        <a href="assets/fig3d_05_higgs_collapse_rescue.png" target="_blank" rel="noopener"><img src="assets/fig3d_05_higgs_collapse_rescue.png" alt="Higgs rescue of a relativistic star" loading="lazy" decoding="async"></a>
         <figcaption>Higgs rescue of a relativistic star</figcaption>
       </figure>
       <figure class="plate" data-kind="3d">
-        <a href="assets/fig3d_06_higgs_curved_ricci_core.png" target="_blank" rel="noopener"><img src="assets/fig3d_06_higgs_curved_ricci_core.png" alt="Curved-space Ricci core" loading="lazy"></a>
+        <a href="assets/fig3d_06_higgs_curved_ricci_core.png" target="_blank" rel="noopener"><img src="assets/fig3d_06_higgs_curved_ricci_core.png" alt="Curved-space Ricci core" loading="lazy" decoding="async"></a>
         <figcaption>Curved-space Ricci core</figcaption>
       </figure>
       <figure class="plate" data-kind="3d">
-        <a href="assets/fig3d_07_dirac_monopole_2i.png" target="_blank" rel="noopener"><img src="assets/fig3d_07_dirac_monopole_2i.png" alt="Dirac monopole in the 2I quasicrystal" loading="lazy"></a>
+        <a href="assets/fig3d_07_dirac_monopole_2i.png" target="_blank" rel="noopener"><img src="assets/fig3d_07_dirac_monopole_2i.png" alt="Dirac monopole in the 2I quasicrystal" loading="lazy" decoding="async"></a>
         <figcaption>Dirac monopole in the 2I quasicrystal</figcaption>
       </figure>
       <figure class="plate" data-kind="3d">
-        <a href="assets/fig3d_08_su2_hedgehog_monopole.png" target="_blank" rel="noopener"><img src="assets/fig3d_08_su2_hedgehog_monopole.png" alt="SU(2) hedgehog monopole" loading="lazy"></a>
+        <a href="assets/fig3d_08_su2_hedgehog_monopole.png" target="_blank" rel="noopener"><img src="assets/fig3d_08_su2_hedgehog_monopole.png" alt="SU(2) hedgehog monopole" loading="lazy" decoding="async"></a>
         <figcaption>SU(2) hedgehog monopole</figcaption>
       </figure>
       <figure class="plate" data-kind="3d">
-        <a href="assets/fig3d_09_bmv_gravity_entanglement.png" target="_blank" rel="noopener"><img src="assets/fig3d_09_bmv_gravity_entanglement.png" alt="BMV gravity-induced entanglement" loading="lazy"></a>
+        <a href="assets/fig3d_09_bmv_gravity_entanglement.png" target="_blank" rel="noopener"><img src="assets/fig3d_09_bmv_gravity_entanglement.png" alt="BMV gravity-induced entanglement" loading="lazy" decoding="async"></a>
         <figcaption>BMV gravity-induced entanglement</figcaption>
       </figure>
       <figure class="plate" data-kind="3d">
-        <a href="assets/fig3d_10_spin2_gw_wavepacket.png" target="_blank" rel="noopener"><img src="assets/fig3d_10_spin2_gw_wavepacket.png" alt="Spin-2 gravitational-wave wavepacket" loading="lazy"></a>
+        <a href="assets/fig3d_10_spin2_gw_wavepacket.png" target="_blank" rel="noopener"><img src="assets/fig3d_10_spin2_gw_wavepacket.png" alt="Spin-2 gravitational-wave wavepacket" loading="lazy" decoding="async"></a>
         <figcaption>Spin-2 gravitational-wave wavepacket</figcaption>
       </figure>
       <figure class="plate" data-kind="3d">
-        <a href="assets/fig3d_11_3d_lightcone_chebyshev.png" target="_blank" rel="noopener"><img src="assets/fig3d_11_3d_lightcone_chebyshev.png" alt="3D light-cone Chebyshev evolution" loading="lazy"></a>
+        <a href="assets/fig3d_11_3d_lightcone_chebyshev.png" target="_blank" rel="noopener"><img src="assets/fig3d_11_3d_lightcone_chebyshev.png" alt="3D light-cone Chebyshev evolution" loading="lazy" decoding="async"></a>
         <figcaption>3D light-cone Chebyshev evolution</figcaption>
       </figure>
       <figure class="plate" data-kind="3d">
-        <a href="assets/fig3d_12_electroweak_bubble_d6.png" target="_blank" rel="noopener"><img src="assets/fig3d_12_electroweak_bubble_d6.png" alt="Electroweak bubble on D6" loading="lazy"></a>
-        <figcaption>Electroweak bubble on D6</figcaption>
+        <a href="assets/fig3d_12_electroweak_bubble_d6.png" target="_blank" rel="noopener"><img src="assets/fig3d_12_electroweak_bubble_d6.png" alt="Constrained 3D electroweak bubble on D6" loading="lazy" decoding="async"></a>
+        <figcaption>Constrained 3D electroweak bubble on D6</figcaption>
       </figure>
       <figure class="plate" data-kind="3d">
-        <a href="assets/fig3d_13_monopole_scatter_strip.png" target="_blank" rel="noopener"><img src="assets/fig3d_13_monopole_scatter_strip.png" alt="Monopole scattering strip" loading="lazy"></a>
+        <a href="assets/fig3d_13_monopole_scatter_strip.png" target="_blank" rel="noopener"><img src="assets/fig3d_13_monopole_scatter_strip.png" alt="Monopole scattering strip" loading="lazy" decoding="async"></a>
         <figcaption>Monopole scattering strip</figcaption>
       </figure>
       <figure class="plate" data-kind="2d">
-        <a href="assets/fig2d_01_d6_vs_z3_isotropy_and_zeeman.png" target="_blank" rel="noopener"><img src="assets/fig2d_01_d6_vs_z3_isotropy_and_zeeman.png" alt="D6 vs Z3 isotropy and Zeeman splitting" loading="lazy"></a>
+        <a href="assets/fig2d_01_d6_vs_z3_isotropy_and_zeeman.png" target="_blank" rel="noopener"><img src="assets/fig2d_01_d6_vs_z3_isotropy_and_zeeman.png" alt="D6 vs Z3 isotropy and Zeeman splitting" loading="lazy" decoding="async"></a>
         <figcaption>D6 vs Z3 isotropy and Zeeman splitting</figcaption>
       </figure>
       <figure class="plate" data-kind="2d">
-        <a href="assets/fig2d_02_spectral_dimension_flow.png" target="_blank" rel="noopener"><img src="assets/fig2d_02_spectral_dimension_flow.png" alt="Spectral-dimension flow" loading="lazy"></a>
+        <a href="assets/fig2d_02_spectral_dimension_flow.png" target="_blank" rel="noopener"><img src="assets/fig2d_02_spectral_dimension_flow.png" alt="Spectral-dimension flow" loading="lazy" decoding="async"></a>
         <figcaption>Spectral-dimension flow</figcaption>
       </figure>
       <figure class="plate" data-kind="2d">
-        <a href="assets/fig2d_03_lhc_route_a_vs_route_b.png" target="_blank" rel="noopener"><img src="assets/fig2d_03_lhc_route_a_vs_route_b.png" alt="LHC: Route A vs Route B" loading="lazy"></a>
+        <a href="assets/fig2d_03_lhc_route_a_vs_route_b.png" target="_blank" rel="noopener"><img src="assets/fig2d_03_lhc_route_a_vs_route_b.png" alt="LHC: Route A vs Route B" loading="lazy" decoding="async"></a>
         <figcaption>LHC: Route A vs Route B</figcaption>
       </figure>
       <figure class="plate" data-kind="2d">
-        <a href="assets/fig2d_04_4d_lorentzian_thimble_and_flt.png" target="_blank" rel="noopener"><img src="assets/fig2d_04_4d_lorentzian_thimble_and_flt.png" alt="4D Lorentzian thimble and FLT audit" loading="lazy"></a>
+        <a href="assets/fig2d_04_4d_lorentzian_thimble_and_flt.png" target="_blank" rel="noopener"><img src="assets/fig2d_04_4d_lorentzian_thimble_and_flt.png" alt="4D Lorentzian thimble and FLT audit" loading="lazy" decoding="async"></a>
         <figcaption>4D Lorentzian thimble and FLT audit</figcaption>
       </figure>
       <figure class="plate plate-animation" data-kind="animation">
-        <a href="assets/m1_scatter_animation.gif" target="_blank" rel="noopener"><img src="assets/m1_scatter_animation.gif" alt="A-8 Dirac monopole wavepacket scattering animation" loading="lazy"></a>
-        <figcaption>A-8 Dirac monopole wavepacket scattering <span class="muted">(animated GIF)</span></figcaption>
+        <a href="assets/m1_scatter_animation.gif" target="_blank" rel="noopener"><img src="assets/m1_scatter_animation.gif" alt="A-8: a 3D complex wavepacket scattering off a Dirac monopole" loading="lazy" decoding="async"></a>
+        <figcaption>A-8: wavepacket scattering off a Dirac monopole <span class="muted">(animated GIF)</span></figcaption>
       </figure>
     </div>
   </section>
@@ -363,7 +370,7 @@
 
     <div class="books-layout">
       <article class="book-card">
-        <p class="book-code">English · 57 pages</p>
+        <p class="book-code">English · 57 pages · 8 chapters</p>
         <h3>From E8 to the Three Rulers</h3>
         <p class="book-sub">Regulators, Wavefunctions, and Verified Physics on Icosahedral Quasicrystals</p>
         <div class="book-actions">
@@ -373,7 +380,7 @@
       </article>
 
       <article class="book-card">
-        <p class="book-code">中文 · 56 頁</p>
+        <p class="book-code">中文 · 56 頁 · 8 章</p>
         <h3>從 E8 到三把尺</h3>
         <p class="book-sub">正則子、波函數，與二十面體準晶上的可驗證物理</p>
         <div class="book-actions">
@@ -383,7 +390,7 @@
       </article>
     </div>
 
-    <p class="book-note">Page 2 of each PDF records main-repository commit 34e762967b86c5e5de8f6da20cc27d6a1be09ce1 and verified tree 1dd585cdb17a19dbace3c33e5d74dc2c6647a09a. Online editions: <a href="https://jecision-digital.github.io/e8-simulator/">English</a> · <a href="https://jecision-digital.github.io/e8-simulator/zh/">中文</a>. Zenodo Book DOI pending the public archive.</p>
+    <p class="book-note">Page 2 of each PDF records main-repository commit 34e762967b86c5e5de8f6da20cc27d6a1be09ce1 and verified tree 1dd585cdb17a19dbace3c33e5d74dc2c6647a09a. Full 12-chapter technical manual with 3 supplements and 4 appendices (mdBook): <a href="https://jecision-digital.github.io/e8-simulator/">English</a> · <a href="https://jecision-digital.github.io/e8-simulator/zh/">中文</a>. Zenodo Book DOI pending the public archive.</p>
   </section>
 
   <section class="section shell" id="reproduce" aria-labelledby="reproduce-title">
@@ -444,7 +451,7 @@ cargo run --release -p sim-cli -- run --spec experiments/w9_radion_spectrum.toml
   <div class="shell footer-inner">
     <div>
       <p class="footer-brand">e8-simulator · sim-v0.9.3</p>
-      <p>© 2026 Jecision Digital Co., Ltd. (銡策數位有限公司). Monographs and figures CC BY-NC-SA 4.0; code MIT OR Apache-2.0. Names and marks excluded per NOTICE.</p>
+      <p>© 2026 Jecision Digital Co., Ltd. (銡策數位有限公司). Documentation, monographs, figures, and numerical result data CC BY-NC-SA 4.0; code MIT OR Apache-2.0. Names and marks excluded per NOTICE.</p>
     </div>
     <nav class="footer-links" aria-label="Resources">
       <a href="https://github.com/Jecision-Digital/e8-simulator" target="_blank" rel="noopener">GitHub</a>
@@ -457,6 +464,17 @@ cargo run --release -p sim-cli -- run --spec experiments/w9_radion_spectrum.toml
     </nav>
   </div>
 </footer>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" type="button" aria-label="Close image">×</button>
+    <img class="lightbox-image" id="lightbox-image" alt="" decoding="async">
+    <div class="lightbox-bar">
+      <h2 id="lightbox-title"></h2>
+      <a class="lightbox-raw" id="lightbox-raw" href="#" target="_blank" rel="noopener">Open raw image <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</dialog>
 
 </body>
 </html>
