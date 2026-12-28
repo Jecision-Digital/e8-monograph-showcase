@@ -18,6 +18,12 @@ The root page [index.html](index.html) is the project landing page: it introduce
 
 The images are selected renders of reproducible e8-simulator outputs; the main repository remains the source of record for the underlying calculations and stored results.
 
+## Video demos
+
+- **A-8 time evolution** — 41 per-step samples from the 40-step A-8 run, re-rendered for video.
+- **360° turntables** — camera orbits around the stored c3 orbital, m2 hedgehog, qg2b spin-2, and w8 electroweak-bubble snapshots. These are not time evolution.
+- All clips are rendered from stored simulation data; see [VIDEO_PROVENANCE.md](VIDEO_PROVENANCE.md).
+
 ## Licenses and legal notices
 
 - Monographs, PDFs, images, visual assets, showcase page markup/styles, and documentation in this repository are licensed under **CC BY-NC-SA 4.0**. See [LICENSE-DOCS](LICENSE-DOCS).

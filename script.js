@@ -3,49 +3,60 @@
 
   const demos = [
     {
-      src: "assets/m1_scatter_animation.gif",
-      kind: "Animation",
+      video: "assets/videos/a8-monopole-scatter.mp4",
+      poster: "assets/videos/a8-monopole-scatter-poster.png",
+      kind: "Time evolution",
       title: "A-8: wavepacket scattering off a Dirac monopole",
-      caption: "A 3D complex wavepacket scattering off an n_D = 5 Dirac monopole in the canonical A-8 run.",
-      alt: "Animation of a 3D complex wavepacket scattering off a Dirac monopole"
+      caption: "A 3D complex wavepacket scattering off an n_D = 5 Dirac monopole. 41 per-step samples from the 40-step A-8 run.",
+      alt: "A-8 wavepacket scattering video"
     },
     {
-      src: "assets/fig3d_07_dirac_monopole_2i.png",
-      kind: "3D",
-      title: "Dirac monopole in the 2I quasicrystal",
-      caption: "A monopole configuration on the icosahedral 2I structure.",
-      alt: "Dirac monopole in the 2I quasicrystal"
+      video: "assets/videos/c3-orbital-turntable.mp4",
+      poster: "assets/fig3d_02_d6_3d_orbital.png",
+      kind: "3D turntable",
+      title: "D6 quasicrystal 3d orbital",
+      caption: "360° turntable of the stored c3.vtu snapshot (not time evolution).",
+      alt: "D6 quasicrystal 3d orbital turntable video"
     },
     {
-      src: "assets/fig3d_10_spin2_gw_wavepacket.png",
-      kind: "3D",
-      title: "Spin-2 wavepacket",
-      caption: "Linearized 5V spin-2 tensor wavepacket (h+ / h×) on the D6 quasicrystal, showing 45° helicity rotation.",
-      alt: "Linearized spin-2 tensor wavepacket on the D6 quasicrystal"
+      video: "assets/videos/m2-hedgehog-turntable.mp4",
+      poster: "assets/fig3d_08_su2_hedgehog_monopole.png",
+      kind: "3D turntable",
+      title: "SU(2) hedgehog monopole",
+      caption: "360° turntable of the stored m2_hedgehog.vtu snapshot (not time evolution).",
+      alt: "SU(2) hedgehog monopole turntable video"
     },
     {
-      src: "assets/fig3d_04_self_gravity_boson_star.png",
-      kind: "3D",
-      title: "Self-gravity boson star",
-      caption: "A self-gravitating boson star in curved spacetime.",
-      alt: "Self-gravity boson star and curved spacetime"
+      video: "assets/videos/qg2b-spin2-turntable.mp4",
+      poster: "assets/fig3d_10_spin2_gw_wavepacket.png",
+      kind: "3D turntable",
+      title: "Spin-2 gravitational wave packet",
+      caption: "360° turntable of the stored qg2b_gw_wavepacket.vtu snapshot (not time evolution).",
+      alt: "Spin-2 gravitational wavepacket turntable video"
     },
     {
-      src: "assets/fig2d_02_spectral_dimension_flow.png",
-      kind: "2D",
-      title: "Spectral-dimension flow",
-      caption: "Spectral dimension flowing from 4 → 6.32 → 0 across energy scales, from stored canonical tables.",
-      alt: "Spectral-dimension flow"
+      video: "assets/videos/w8-bubble-turntable.mp4",
+      poster: "assets/fig3d_12_electroweak_bubble_d6.png",
+      kind: "3D turntable",
+      title: "Constrained 3D electroweak bubble",
+      caption: "360° turntable of the stored w8_fopt_bubble_d6.vtu snapshot (not time evolution).",
+      alt: "Constrained 3D electroweak bubble turntable video"
     }
   ];
 
-  const demoImage = document.getElementById("demo-image");
-  const demoLink = document.getElementById("demo-link");
+  const demoVideo = document.getElementById("demo-video");
+  const demoSource = document.getElementById("demo-source");
   const demoOpen = document.getElementById("demo-open");
   const demoKind = document.getElementById("demo-kind");
   const demoTitle = document.getElementById("demo-title");
   const demoCaption = document.getElementById("demo-caption-text");
   const demoTabs = Array.from(document.querySelectorAll("[data-demo]"));
+  const reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  if (reduceMotion && demoVideo) {
+    demoVideo.removeAttribute("autoplay");
+    demoVideo.pause();
+  }
 
   function setDemo(index) {
     const item = demos[index];
@@ -53,15 +64,28 @@
       return;
     }
 
-    if (demoImage) {
-      demoImage.src = item.src;
-      demoImage.alt = item.alt;
-    }
-    if (demoLink) {
-      demoLink.href = item.src;
+    if (demoVideo) {
+      const changed = demoVideo.getAttribute("data-demo-src") !== item.video;
+      if (changed) {
+        if (demoSource) {
+          demoSource.src = item.video;
+        } else {
+          demoVideo.src = item.video;
+        }
+        demoVideo.poster = item.poster;
+        demoVideo.setAttribute("aria-label", item.alt);
+        demoVideo.setAttribute("data-demo-src", item.video);
+        demoVideo.load();
+      }
+      if (!reduceMotion) {
+        const playPromise = demoVideo.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function () {});
+        }
+      }
     }
     if (demoOpen) {
-      demoOpen.href = item.src;
+      demoOpen.href = item.video;
     }
     if (demoKind) {
       demoKind.textContent = item.kind;

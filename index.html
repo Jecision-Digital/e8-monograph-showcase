@@ -94,47 +94,50 @@
     <div class="section-heading">
       <p class="eyebrow">Selected demos</p>
       <h2 id="demos-title">See what the laboratory computes.</h2>
-      <p class="lede">A short selection of stored outputs. The A-8 wavepacket-scattering animation and selected 3D and 2D plates are shown here; the complete gallery is below.</p>
+      <p class="lede">True motion from stored data: a per-step A-8 scattering sequence and 360° turntable views of four flagship 3D snapshots.</p>
     </div>
 
     <div class="demo-layout">
-      <figure class="demo-stage" id="demo-stage" role="tabpanel" aria-label="Demo viewer" aria-live="polite">
-        <a id="demo-link" href="assets/m1_scatter_animation.gif" target="_blank" rel="noopener">
-          <img id="demo-image" src="assets/m1_scatter_animation.gif" loading="lazy" alt="Animation of a 3D complex wavepacket scattering off a Dirac monopole" decoding="async">
-        </a>
+      <figure class="demo-stage" id="demo-stage" role="tabpanel" aria-label="Demo video viewer" aria-live="polite">
+        <video class="demo-video" id="demo-video" controls muted loop playsinline autoplay preload="metadata" poster="assets/videos/a8-monopole-scatter-poster.png" aria-label="A-8 wavepacket scattering video">
+          <source id="demo-source" src="assets/videos/a8-monopole-scatter.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
         <figcaption class="demo-caption">
           <div>
-            <p class="demo-kind" id="demo-kind">Animation</p>
+            <p class="demo-kind" id="demo-kind">Time evolution</p>
             <h3 id="demo-title">A-8: wavepacket scattering off a Dirac monopole</h3>
-            <p class="demo-caption-text" id="demo-caption-text">A 3D complex wavepacket scattering off an n_D = 5 Dirac monopole in the canonical A-8 run.</p>
+            <p class="demo-caption-text" id="demo-caption-text">A 3D complex wavepacket scattering off an n_D = 5 Dirac monopole. 41 per-step samples from the 40-step A-8 run.</p>
           </div>
-          <a class="text-link" id="demo-open" href="assets/m1_scatter_animation.gif" target="_blank" rel="noopener">Open full size <span aria-hidden="true">↗</span></a>
+          <a class="text-link" id="demo-open" href="assets/videos/a8-monopole-scatter.mp4" target="_blank" rel="noopener">Open video <span aria-hidden="true">↗</span></a>
         </figcaption>
       </figure>
 
       <div class="demo-tabs" role="tablist" aria-label="Choose a demo">
         <button aria-controls="demo-stage" class="demo-tab is-active" type="button" role="tab" aria-selected="true" data-demo="0">
-          <span class="kind">Animation</span>
+          <span class="kind">Time evolution</span>
           <span class="name">A-8: wavepacket off a Dirac monopole</span>
         </button>
         <button aria-controls="demo-stage" class="demo-tab" type="button" role="tab" aria-selected="false" data-demo="1">
-          <span class="kind">3D</span>
-          <span class="name">Dirac monopole in the 2I quasicrystal</span>
+          <span class="kind">3D turntable</span>
+          <span class="name">D6 quasicrystal 3d orbital</span>
         </button>
         <button aria-controls="demo-stage" class="demo-tab" type="button" role="tab" aria-selected="false" data-demo="2">
-          <span class="kind">3D</span>
-          <span class="name">Spin-2 wavepacket</span>
+          <span class="kind">3D turntable</span>
+          <span class="name">SU(2) hedgehog monopole</span>
         </button>
         <button aria-controls="demo-stage" class="demo-tab" type="button" role="tab" aria-selected="false" data-demo="3">
-          <span class="kind">3D</span>
-          <span class="name">Self-gravity boson star</span>
+          <span class="kind">3D turntable</span>
+          <span class="name">Spin-2 gravitational wave packet</span>
         </button>
         <button aria-controls="demo-stage" class="demo-tab" type="button" role="tab" aria-selected="false" data-demo="4">
-          <span class="kind">2D</span>
-          <span class="name">Spectral-dimension flow</span>
+          <span class="kind">3D turntable</span>
+          <span class="name">Electroweak bubble on D6</span>
         </button>
       </div>
     </div>
+
+    <p class="demo-note">A-8 is a true per-step time sequence from the 40-step A-8 run. The other four clips are 360° turntable views around stored VTU snapshots, not time evolution. Videos are muted and loop. <a href="https://github.com/Jecision-Digital/e8-monograph-showcase/blob/main/VIDEO_PROVENANCE.md" target="_blank" rel="noopener">Video provenance</a>.</p>
   </section>
 
   <section class="section shell" id="evidence" aria-labelledby="evidence-title">

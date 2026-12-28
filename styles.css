@@ -471,17 +471,19 @@ button:focus-visible {
   box-shadow: var(--shadow);
 }
 
-.demo-stage > a {
-  display: block;
-  background: #04070d;
-}
-
-.demo-stage img {
+.demo-video {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: contain;
   background: #04070d;
+}
+
+.demo-note {
+  margin: 14px 0 0;
+  color: var(--quiet);
+  font-size: 0.8rem;
+  line-height: 1.6;
 }
 
 .demo-caption {
