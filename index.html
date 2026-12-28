@@ -18,8 +18,8 @@
   <meta name="twitter:image" content="https://jecision-digital.github.io/e8-monograph-showcase/assets/hero_showcase_banner.png">
   <meta name="twitter:image:alt" content="Four-panel visual overview of e8-simulator results.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20261228-2">
-  <script src="script.js?v=20261228-2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261228-4">
+  <script src="script.js?v=20261228-4" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -142,10 +142,56 @@
 
   <section class="section shell" id="evidence" aria-labelledby="evidence-title">
     <div class="section-heading">
-      <p class="eyebrow">Verification record</p>
-      <h2 id="evidence-title">Evidence you can rerun.</h2>
-      <p class="lede">The same tree reaches both platforms. Gates, Lean anchors, canonical examples, and audit locks are recorded checks — not claims on a slide.</p>
+      <p class="eyebrow">Evidence · from number to pixel</p>
+      <h2 id="evidence-title">How a stored number becomes a picture.</h2>
+      <p class="lede">No image model and no hand-drawn mockup. Every still and video frame begins as a stored numerical field from a verified release tree. Here is the full path for the c3 orbital, with the actual code and artifacts.</p>
     </div>
+
+    <div class="tutorial-layout">
+      <div class="tutorial-steps">
+        <article class="tutorial-step">
+          <span class="step-index">01</span>
+          <h3>Read the stored field.</h3>
+          <p>The first artifact is not a picture but a numerical field. <code>c3.vtu</code> is a VTK XML UnstructuredGrid with <strong>303 vertices and 1,290 cells</strong>. The renderer reads two of its scalar fields, <code>d_wave_mode0</code> and <code>d_wave_density</code>, directly from the stored file. No field is invented or redrawn by hand.</p>
+          <p><a href="https://github.com/Jecision-Digital/e8-simulator/blob/main/results/vtu/c3.vtu" target="_blank" rel="noopener">Inspect c3.vtu</a> · <a href="https://github.com/Jecision-Digital/e8-simulator/blob/main/results/vtu/README.md" target="_blank" rel="noopener">VTU data notes</a></p>
+        </article>
+
+        <article class="tutorial-step">
+          <span class="step-index">02</span>
+          <h3>Use a verified release tree.</h3>
+          <p>The release tree that contains this VTU passes <strong>6/6 verification gates</strong> on macOS and Linux. It also passes <strong>30/30 canonical examples</strong> and the <strong>25 audit locks</strong>, with the same verified tree on both platforms. The Lean layer is checked separately and is not rendered into the image.</p>
+          <p><a href="https://github.com/Jecision-Digital/e8-simulator/blob/main/docs/REPRODUCIBILITY.md" target="_blank" rel="noopener">Reproducibility guide</a> · <a href="#reproduce">Run it</a></p>
+        </article>
+
+        <article class="tutorial-step">
+          <span class="step-index">03</span>
+          <h3>Reconstruct the continuous field.</h3>
+          <p>The VTU stores values at vertices, not a ready-made surface. The showcase engine uses PyVista/VTK to expand the two fields onto a <strong>128³ grid</strong> with radial-basis-function reconstruction and a fixed support mask. This is the actual call in <code>build_bundles</code>:</p>
+          <pre class="tutorial-code"><code>data = load_vtu(VTU_DIR / "c3.vtu",
+                ["d_wave_mode0", "d_wave_density"])
+recon = reconstruct_grid(
+    data, ["d_wave_mode0", "d_wave_density"],
+    n_grid=128, method="rbf",
+    mask_radius=data["radius"],
+    outside_mode="zero", clip_to_data=True)</code></pre>
+          <p><a href="https://github.com/Jecision-Digital/e8-simulator/blob/main/scripts/showcase/vtu_engine.py" target="_blank" rel="noopener">vtu_engine.py</a> · <a href="https://github.com/Jecision-Digital/e8-simulator/blob/main/scripts/showcase/render_phase1_heroes.py" target="_blank" rel="noopener">render_phase1_heroes.py</a></p>
+        </article>
+
+        <article class="tutorial-step">
+          <span class="step-index">04</span>
+          <h3>Shade, label, and encode.</h3>
+          <p>The signed field is drawn with fixed isosurfaces and a slice in a bipolar palette; camera, lighting, colorbar, and typography are set in code. The still is written at <strong>2400×1800</strong>. The A-8 clip extends the same data path to 41 per-step VTUs, while the four turntables rotate the camera around stored snapshots.</p>
+          <p><a href="https://github.com/Jecision-Digital/e8-monograph-showcase/blob/main/VIDEO_PROVENANCE.md" target="_blank" rel="noopener">Video provenance</a> · <a href="https://github.com/Jecision-Digital/e8-simulator/tree/main/scripts/showcase" target="_blank" rel="noopener">Showcase engine</a></p>
+        </article>
+      </div>
+
+      <figure class="tutorial-visual">
+        <img src="assets/fig3d_02_d6_3d_orbital.png" alt="Rendered D6 quasicrystal 3d orbital after reconstruction and shading" loading="lazy" decoding="async">
+        <figcaption>The c3 orbital after steps 01–04: signed isosurfaces, equatorial slice, and HUD at 2400 × 1800. The raw field behind this frame is <a href="https://github.com/Jecision-Digital/e8-simulator/blob/main/results/vtu/c3.vtu" target="_blank" rel="noopener">c3.vtu</a>.</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="receipt-title">The receipt behind the pixels</h3>
 
     <div class="evidence-layout">
       <dl class="stat-grid" aria-label="Project scale">
