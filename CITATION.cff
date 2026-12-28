@@ -1,14 +1,18 @@
 cff-version: 1.2.0
-message: "If you use the e8-simulator monographs or visual showcase, please cite this companion repository and the Zenodo Book DOI once published."
+message: "If you use the e8-simulator monographs or visual showcase, please cite this record using the metadata below."
 type: book
 title: "From E8 to the Three Rulers: e8-simulator monographs and visual showcase"
 version: "0.9.3"
+date-released: "2026-12-28"
+doi: "10.5281/zenodo.25707690"
 authors:
   - family-names: Chen
     given-names: Yen-Fu
     affiliation: "Jecision Digital Co., Ltd."
+    orcid: "https://orcid.org/0009-0007-5349-6846"
 license: "CC-BY-NC-SA-4.0"
 repository-code: "https://github.com/Jecision-Digital/e8-monograph-showcase"
+url: "https://jecision-digital.github.io/e8-monograph-showcase/"
 abstract: "Reader-facing English and Chinese monographs and a curated visual showcase for the e8-simulator computational laboratory on icosahedral quasicrystals."
 keywords:
   - computational physics

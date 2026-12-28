@@ -10,11 +10,11 @@ The final sim-v0.9.3 editions are available in PDF form:
 - [中文專著 — 從 E8 到三把尺（56 頁）](monographs/e8_monograph_zh.pdf)
 - [SHA256SUMS](monographs/SHA256SUMS)
 
-The Page 2 colophon records the main repository commit 34e762967b86c5e5de8f6da20cc27d6a1be09ce1 and verified tree 1dd585cdb17a19dbace3c33e5d74dc2c6647a09a. A separate Zenodo Book DOI for these monographs is planned at public launch; the software has its own citation through the main repository.
+The Page 2 colophon records the main repository commit 34e762967b86c5e5de8f6da20cc27d6a1be09ce1 and verified tree 1dd585cdb17a19dbace3c33e5d74dc2c6647a09a. The monographs are archived at Zenodo as [Book DOI 10.5281/zenodo.25707690](https://doi.org/10.5281/zenodo.25707690). The software has a separate [Zenodo Software DOI](https://doi.org/10.5281/zenodo.25708334).
 
 ## Visual showcase
 
-The root page [index.html](index.html) is the project landing page: it introduces the verification record, selected demos, the full visual gallery, the monographs, and the quickstart. The gallery contains 17 dark-theme plates, 2 hero banners, and the A-8 monopole scattering animation. A GitHub Pages deployment will be arranged for the public launch.
+The root page [index.html](index.html) is the project landing page: it introduces the verification record, selected demos, the full visual gallery, the monographs, and the quickstart. The gallery contains 17 dark-theme plates, 2 hero banners, and the A-8 monopole scattering animation. The landing page is live at <https://jecision-digital.github.io/e8-monograph-showcase/>.
 
 The images are selected renders of reproducible e8-simulator outputs; the main repository remains the source of record for the underlying calculations and stored results. The landing page's Evidence section is a worked tutorial from the stored c3.vtu field through RBF reconstruction to the final 2400 × 1800 render.
 
@@ -37,7 +37,7 @@ Corrections to the monographs, captions, and visual gallery are welcome through 
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). The Zenodo Book DOI will be added to the citation metadata when the manual archive is published.
+See [CITATION.cff](CITATION.cff). Zenodo records: [Book DOI 10.5281/zenodo.25707690](https://doi.org/10.5281/zenodo.25707690) (concept: [10.5281/zenodo.25707689](https://doi.org/10.5281/zenodo.25707689)) · [Software DOI 10.5281/zenodo.25708334](https://doi.org/10.5281/zenodo.25708334) (concept: [10.5281/zenodo.25708333](https://doi.org/10.5281/zenodo.25708333)).
 
 ## Maintainer, support, and commercial inquiries
 
